@@ -1,6 +1,5 @@
 use std::collections::HashMap;
 use std::fs;
-use std::io::Read;
 
 fn day1() {
     let input = fs::read_to_string("./src/inputs/01-2.txt").expect("Error reading a file");
