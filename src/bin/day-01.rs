@@ -3,7 +3,7 @@ use std::fs;
 use std::io::Read;
 
 fn day1() {
-    let input = fs::read_to_string("./src/inputs/01.txt").expect("Error reading a file");
+    let input = fs::read_to_string("./src/inputs/01-2.txt").expect("Error reading a file");
     let data: Vec<usize> = input
         .lines()
         .map(|line| line.trim().parse().expect("error convert to vec"))
@@ -19,7 +19,7 @@ fn day1() {
     println!("{:?}", map);
 
     let mut values: Vec<_> = map.iter().collect();
-    values.sort_by(|a, b| b.1.cmp(a.1));
+    values.sort_by(|a, b| a.1.cmp(b.1));
     let top_three: Vec<usize> = values.iter().take(3).map(|j| *j.0).collect();
     println!("{:?}", top_three);
 
