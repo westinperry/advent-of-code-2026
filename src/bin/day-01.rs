@@ -21,7 +21,14 @@ fn day1() {
     let mut values: Vec<_> = map.iter().collect();
     values.sort_by(|a, b| b.1.cmp(a.1));
     let top_three: Vec<usize> = values.iter().take(3).map(|j| *j.0).collect();
-    println!("{:?}", top_three)
+    println!("{:?}", top_three);
+
+    let mut answer: usize = 1;
+    for &k in &top_three {
+        answer *= k;
+    }
+
+    println!("Answer: {}", answer)
 }
 
 fn main() {
